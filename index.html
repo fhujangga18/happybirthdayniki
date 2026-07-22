@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Niki ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+background:linear-gradient(135deg,#ff8fb1,#ffd6e7);
+color:white;
+}
+
+/* ================= OPENING GIFT ================= */
+
+#opening{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9ecb,#ffd6e7);
+z-index:9999;
+transition:1s;
+}
+
+.gift{
+position:relative;
+cursor:pointer;
+text-align:center;
+animation:shake 2s infinite;
+}
+
+@keyframes shake{
+0%,100%{transform:rotate(0);}
+25%{transform:rotate(3deg);}
+75%{transform:rotate(-3deg);}
+}
+
+.box{
+width:220px;
+height:170px;
+background:#ff4d6d;
+border-radius:10px;
+position:relative;
+}
+
+.lid{
+width:240px;
+height:45px;
+background:#ff758f;
+border-radius:10px;
+position:absolute;
+top:-35px;
+left:-10px;
+transition:1s;
+transform-origin:left;
+}
+
+.ribbon-vertical{
+position:absolute;
+left:95px;
+width:30px;
+height:170px;
+background:white;
+}
+
+.ribbon-horizontal{
+position:absolute;
+top:55px;
+width:220px;
+height:30px;
+background:white;
+}
+
+.gift p{
+margin-top:25px;
+font-size:24px;
+font-weight:bold;
+color:white;
+}
+
+.open .lid{
+transform:rotate(-130deg) translateY(-20px);
+}
+
+/* ================= MAIN CONTENT ================= */
+
+#main{
+display:none;
+padding:20px;
+text-align:center;
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:70px;
+margin:20px 0;
+color:#fff;
+text-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+
+.subtitle{
+font-size:26px;
+margin-bottom:30px;
+}
+
+/* ================= COUNTDOWN ================= */
+
+.countdown{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin:40px 0;
+}
+
+.time-box{
+background:rgba(255,255,255,.2);
+backdrop-filter:blur(10px);
+padding:20px;
+border-radius:20px;
+min-width:120px;
+}
+
+.time-box h2{
+font-size:40px;
+}
+
+.time-box span{
+font-size:18px;
+}
+
+/* ================= MESSAGE ================= */
+
+.message{
+max-width:800px;
+margin:40px auto;
+background:rgba(255,255,255,.15);
+padding:30px;
+border-radius:25px;
+backdrop-filter:blur(10px);
+line-height:1.9;
+font-size:20px;
+}
+
+/* ================= GALLERY ================= */
+
+.gallery{
+margin:50px auto;
+max-width:900px;
+position:relative;
+}
+
+.gallery img{
+width:100%;
+height:500px;
+object-fit:cover;
+border-radius:25px;
+display:none;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.gallery img.active{
+display:block;
+}
+
+.controls{
+margin-top:15px;
+display:flex;
+justify-content:center;
+gap:20px;
+}
+
+.controls button{
+padding:12px 25px;
+border:none;
+border-radius:50px;
+background:#ff2d75;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+.controls button:hover{
+transform:scale(1.08);
+background:#ff4f90;
+}
+
+/* ================= LETTER ================= */
+
+.letter-btn{
+margin-top:40px;
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:50px;
+background:white;
+color:#ff2d75;
+cursor:pointer;
+font-weight:bold;
+}
+
+.letter{
+display:none;
+max-width:850px;
+margin:30px auto;
+background:rgba(255,255,255,.18);
+padding:35px;
+border-radius:25px;
+backdrop-filter:blur(10px);
+line-height:2;
+font-size:20px;
+animation:fade 1s;
+}
+
+/* ================= BALLOONS ================= */
+
+.balloon{
+position:fixed;
+bottom:-150px;
+width:60px;
+height:80px;
+border-radius:50%;
+animation:float 12s linear infinite;
+z-index:-1;
+}
+
+.balloon::after{
+content:'';
+position:absolute;
+left:29px;
+top:80px;
+width:2px;
+height:80px;
+background:white;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-130vh);}
+}
+
+/* ================= HEARTS ================= */
+
+.heart{
+position:fixed;
+color:white;
+font-size:20px;
+animation:heart 8s linear infinite;
+z-index:-1;
+}
+
+@keyframes heart{
+0%{transform:translateY(0) scale(.5); opacity:0;}
+20%{opacity:1;}
+100%{transform:translateY(-120vh) scale(2); opacity:0;}
+}
+
+/* ================= CONFETTI ================= */
+
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+0%{transform:translateY(0) rotate(0);}
+100%{transform:translateY(120vh) rotate(720deg);}
+}
+
+/* ================= MUSIC ================= */
+
+.music-control{
+position:fixed;
+top:20px;
+right:20px;
+background:rgba(255,255,255,.2);
+padding:12px 18px;
+border-radius:50px;
+cursor:pointer;
+backdrop-filter:blur(10px);
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+h1{
+font-size:48px;
+}
+
+.gallery img{
+height:320px;
+}
+
+.message,.letter{
+font-size:18px;
+padding:25px;
+}
+
+}
+</style>
+</head>
+<body>
+
+<!-- ================= OPENING ================= -->
+
+<div id="opening">
+
+    <div class="gift" onclick="openGift()">
+
+        <div class="lid"></div>
+        <div class="box"></div>
+        <div class="ribbon-vertical"></div>
+        <div class="ribbon-horizontal"></div>
+
+        <p>Klik Hadiahnya 🎁</p>
+
+    </div>
+
+</div>
+
+<!-- ================= MUSIC BUTTON ================= -->
+
+<div class="music-control" onclick="toggleMusic()">
+🎵 Putar / Pause
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div id="main">
+
+<h1>Happy Birthday</h1>
+
+<div class="subtitle">🎉 Niki ❤️ 🎂</div>
+
+<!-- COUNTDOWN -->
+
+<h2>⏳ Hitung Mundur Menuju Ulang Tahun Niki</h2>
+
+<div class="countdown">
+
+    <div class="time-box">
+        <h2 id="days">00</h2>
+        <span>Hari</span>
+    </div>
+
+    <div class="time-box">
+        <h2 id="hours">00</h2>
+        <span>Jam</span>
+    </div>
+
+    <div class="time-box">
+        <h2 id="minutes">00</h2>
+        <span>Menit</span>
+    </div>
+
+    <div class="time-box">
+        <h2 id="seconds">00</h2>
+        <span>Detik</span>
+    </div>
+
+</div>
+
+<!-- MESSAGE -->
+
+<div class="message">
+
+    Selamat ulang tahun ya, <b>Niki</b> ❤️<br><br>
+
+    Semoga di usia yang baru ini, setiap langkahmu dipenuhi kebahagiaan, kesehatan, rezeki yang melimpah, dan semua impianmu bisa terwujud.<br><br>
+
+    ✨ Jangan pernah berhenti bermimpi.<br>
+    ✨ Jangan pernah berhenti tersenyum.<br>
+    ✨ Dan jangan lupa bahagia setiap hari.<br><br>
+
+    🎂 Happy Birthday, Niki Mos! 🎉❤️
+
+</div>
+
+<!-- GALLERY -->
+
+<h2>📸 Galeri Kenangan</h2>
+
+<div class="gallery">
+
+    <img src="images/WhatsApp Image 2026-07-22 at 14.51.38 (1).jpeg" class="active">
+    <img src="images/WhatsApp Image 2026-07-22 at 14.51.38 (2).jpeg">
+    <img src="images/WhatsApp Image 2026-07-22 at 14.51.38.jpeg">
+    <img src="images/WhatsApp Image 2026-07-22 at 14.51.39 (1).jpeg">
+    <img src="images/WhatsApp Image 2026-07-22 at 14.51.39.jpeg">
+
+    <div class="controls">
+
+        <button onclick="prevSlide()">⬅ Sebelumnya</button>
+        <button onclick="nextSlide()">Berikutnya ➡</button>
+
+    </div>
+
+</div>
+
+<!-- LETTER -->
+
+<button class="letter-btn" onclick="showLetter()">
+💌 Buka Surat Untuk Niki
+</button>
+
+<div class="letter" id="letter">
+
+    Dear Niki Mos ❤️,<br><br>
+
+    Hari ini adalah hari yang spesial karena seseorang yang luar biasa lahir ke dunia ini.<br><br>
+
+    Terima kasih sudah menjadi pribadi yang baik, kuat, dan selalu membawa kebahagiaan bagi orang-orang di sekitarmu.<br><br>
+
+    Semoga setiap harimu dipenuhi tawa, cinta, dan keberuntungan. Apa pun yang sedang kamu perjuangkan, semoga semuanya dimudahkan dan diberi hasil terbaik.<br><br>
+
+    Jangan pernah meragukan dirimu sendiri, karena kamu berharga lebih dari yang kamu bayangkan.<br><br>
+
+    Happy Birthday once again, Niki 🎂❤️
+
+</div>
+
+<br><br><br>
+
+<h2>❤️ Thank You For Being Part of My Life ❤️</h2>
+
+<br><br>
+
+</div>
+
+<!-- MUSIC -->
+
+<audio id="music" loop>
+
+    <!-- Masukkan file MP3 Anda sendiri -->
+    <source src="music/Kahitna - Mantan Terindah (Official Music Video).mp3" type="audio/mpeg">
+
+</audio>
+
+<script>
+
+/* ================= OPEN GIFT ================= */
+
+function openGift(){
+
+document.querySelector(".gift").classList.add("open");
+
+createConfetti();
+
+setTimeout(()=>{
+
+document.getElementById("opening").style.opacity="0";
+
+setTimeout(()=>{
+
+document.getElementById("opening").style.display="none";
+document.getElementById("main").style.display="block";
+
+document.getElementById("music").play();
+
+createHearts();
+
+},1000);
+
+},900);
+
+}
+
+/* ================= CONFETTI ================= */
+
+function createConfetti(){
+
+const colors=["#ff0000","#00ff00","#0099ff","#ffff00","#ff00ff","#ffffff","#ff8800"];
+
+for(let i=0;i<180;i++){
+
+const c=document.createElement("div");
+
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=colors[Math.floor(Math.random()*colors.length)];
+c.style.animationDuration=(Math.random()*2+2)+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),4000);
+
+}
+
+}
+
+/* ================= HEARTS ================= */
+
+function createHearts(){
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*5+5)+"s";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),9000);
+
+},600);
+
+}
+
+/* ================= BALLOONS ================= */
+
+const colors=["#ff4d6d","#ff85a2","#ffb3c6","#f72585","#b5179e","#7209b7","#4cc9f0"];
+
+for(let i=0;i<20;i++){
+
+let b=document.createElement("div");
+
+b.className="balloon";
+
+b.style.left=Math.random()*100+"vw";
+b.style.background=colors[Math.floor(Math.random()*colors.length)];
+b.style.animationDuration=(Math.random()*8+8)+"s";
+b.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(b);
+
+}
+
+/* ================= COUNTDOWN ================= */
+
+/* GANTI TANGGAL ULANG TAHUN NIKI DI BAWAH INI */
+const birthday = new Date("July 23, 2026 00:00:00");
+
+function updateCountdown(){
+
+const now = new Date();
+const diff = birthday - now;
+
+if(diff <= 0){
+
+document.querySelector(".countdown").innerHTML="<h2>🎉 Hari Ini Ulang Tahun Niki! 🎂❤️</h2>";
+
+return;
+
+}
+
+const days=Math.floor(diff/(1000*60*60*24));
+const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const minutes=Math.floor((diff%(1000*60*60))/(1000*60));
+const seconds=Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("days").innerText=days;
+document.getElementById("hours").innerText=hours;
+document.getElementById("minutes").innerText=minutes;
+document.getElementById("seconds").innerText=seconds;
+
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+/* ================= GALLERY ================= */
+
+let current=0;
+
+const slides=document.querySelectorAll(".gallery img");
+
+function showSlide(i){
+
+slides.forEach(s=>s.classList.remove("active"));
+
+slides[i].classList.add("active");
+
+}
+
+function nextSlide(){
+
+current=(current+1)%slides.length;
+
+showSlide(current);
+
+}
+
+function prevSlide(){
+
+current=(current-1+slides.length)%slides.length;
+
+showSlide(current);
+
+}
+
+/* Auto slide setiap 3 detik */
+
+setInterval(nextSlide,3000);
+
+/* ================= LETTER ================= */
+
+function showLetter(){
+
+const letter=document.getElementById("letter");
+
+letter.style.display = letter.style.display === "block" ? "none" : "block";
+
+}
+
+/* ================= MUSIC ================= */
+
+function toggleMusic(){
+
+const music=document.getElementById("music");
+
+if(music.paused){
+
+music.play();
+
+}else{
+
+music.pause();
+
+}
+
+}
+
+</script>
+</body>
+</html>
